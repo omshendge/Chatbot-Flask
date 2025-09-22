@@ -1,5 +1,6 @@
 from flask import Flask, render_template_string, request, jsonify
 import chatbot_logic as logic
+import os
 
 app = Flask(__name__)
 
@@ -12,9 +13,7 @@ HTML_TEMPLATE = """
     <title>Disease Prediction Chatbot</title>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
     <style>
-        * {
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; }
         body {
             font-family: 'Roboto', sans-serif;
             background: #f0f4f8;
@@ -65,16 +64,8 @@ HTML_TEMPLATE = """
             animation: fadeIn 0.3s ease-in;
             box-shadow: 0 4px 10px rgba(0,0,0,0.05);
         }
-        .user-message {
-            background: #d1e7ff;
-            align-self: flex-end;
-            border-bottom-right-radius: 0;
-        }
-        .bot-message {
-            background: #b3d4fc;
-            align-self: flex-start;
-            border-bottom-left-radius: 0;
-        }
+        .user-message { background: #d1e7ff; align-self: flex-end; border-bottom-right-radius: 0; }
+        .bot-message { background: #b3d4fc; align-self: flex-start; border-bottom-left-radius: 0; }
         .chat-input {
             display: flex;
             border-top: 1px solid #ccc;
@@ -105,22 +96,10 @@ HTML_TEMPLATE = """
             font-weight: 500;
             transition: 0.2s;
         }
-        .chat-input button:hover {
-            background: #2e59d9;
-        }
-        @keyframes fadeIn {
-            from {opacity: 0; transform: translateY(10px);}
-            to {opacity: 1; transform: translateY(0);}
-        }
-        /* Scrollbar styling */
-        .chat-container::-webkit-scrollbar {
-            width: 6px;
-        }
-        .chat-container::-webkit-scrollbar-thumb {
-            background: rgba(0,0,0,0.2);
-            border-radius: 3px;
-        }
-        /* Disease output styling */
+        .chat-input button:hover { background: #2e59d9; }
+        @keyframes fadeIn { from {opacity: 0; transform: translateY(10px);} to {opacity: 1; transform: translateY(0);} }
+        .chat-container::-webkit-scrollbar { width: 6px; }
+        .chat-container::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.2); border-radius: 3px; }
         .disease-output {
             background: #e3f2fd;
             padding: 10px 15px;
@@ -151,7 +130,6 @@ HTML_TEMPLATE = """
             const text = userInput.value.trim();
             if (!text) return;
 
-            // Show user message
             const userMsgDiv = document.createElement('div');
             userMsgDiv.className = 'message user-message';
             userMsgDiv.textContent = text;
@@ -159,7 +137,6 @@ HTML_TEMPLATE = """
             chatContainer.scrollTop = chatContainer.scrollHeight;
             userInput.value = '';
 
-            // Send to backend
             const res = await fetch('/predict', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
@@ -167,16 +144,13 @@ HTML_TEMPLATE = """
             });
             const data = await res.json();
 
-            // Show bot message
             const botMsgDiv = document.createElement('div');
             botMsgDiv.className = 'message bot-message';
 
             if (data.error) {
                 botMsgDiv.textContent = data.error;
             } else {
-                let message = "Based on your symptoms, top possible diseases:";
-                botMsgDiv.textContent = message;
-
+                botMsgDiv.textContent = "Based on your symptoms, top possible diseases:";
                 data.forEach(item => {
                     const diseaseDiv = document.createElement('div');
                     diseaseDiv.className = "disease-output";
@@ -190,7 +164,6 @@ HTML_TEMPLATE = """
     </script>
 </body>
 </html>
-
 
 """
 
@@ -208,4 +181,5 @@ def predict():
     return jsonify(prediction)
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    port = int(os.environ.get('PORT', 5000))
+    app.run(host='0.0.0.0', port=port)

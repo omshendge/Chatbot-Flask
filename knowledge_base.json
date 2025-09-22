@@ -1,0 +1,22 @@
+{
+  "Common Cold": ["sneezing", "runny nose", "stuffy nose", "sore throat", "mild cough", "watery eyes"],
+  "Flu": ["fever", "chills", "body ache", "fatigue", "cough", "headache"],
+  "Gastroenteritis": ["stomach pain", "vomiting", "diarrhoea", "nausea", "abdominal pain"],
+  "Malaria": ["high fever", "chills", "sweating", "headache", "nausea"],
+  "Migraine": ["headache", "dizziness", "nausea", "blurred vision", "sensitivity to light"],
+  "Allergy": ["sneezing", "runny nose", "itching", "watery eyes", "rash"],
+  "Typhoid": ["high fever", "weakness", "abdominal pain", "loss of appetite", "diarrhoea"],
+  "Chickenpox": ["rash", "fever", "fatigue", "itching", "blisters"],
+  "Jaundice": ["yellow skin", "yellow eyes", "dark urine", "fatigue", "abdominal pain"],
+  "Hypertension": ["headache", "dizziness", "blurred vision", "chest pain", "shortness of breath"],
+  "Bronchitis": ["cough", "mucus", "fatigue", "shortness of breath", "chest discomfort"],
+  "Asthma": ["shortness of breath", "wheezing", "cough", "chest tightness"],
+  "Diabetes": ["excessive thirst", "frequent urination", "fatigue", "blurred vision", "weight loss"],
+  "Pneumonia": ["cough", "fever", "chills", "shortness of breath", "chest pain"],
+  "Arthritis": ["joint pain", "swelling", "stiffness", "redness", "decreased mobility"],
+  "Tuberculosis": ["persistent cough", "weight loss", "fever", "night sweats", "fatigue"],
+  "Sinusitis": ["headache", "facial pain", "runny nose", "nasal congestion", "fever"],
+  "Hepatitis": ["yellow skin", "yellow eyes", "fatigue", "abdominal pain", "loss of appetite"],
+  "Heart Attack": ["chest pain", "shortness of breath", "nausea", "dizziness", "sweating"],
+  "Anemia": ["fatigue", "pale skin", "shortness of breath", "dizziness", "headache"]
+}
